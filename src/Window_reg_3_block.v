@@ -38,6 +38,9 @@ reg [11:0] reg_data;
 wire [11:0] next_data;
 wire combined_clk;
 
+assign combined_clk = window_reg_3_push | window_reg_3_plus;
+assign next_data    = (window_reg_3_plus == 1'b1) ? (window_reg_3_input + window_reg_3_input_plus) : window_reg_3_input;
+    
 always @(negedge window_reg_3_push, posedge window_reg_3_reset) begin
     if (window_reg_3_reset == 1'b1) begin
       reg_data <= 12'd0;
