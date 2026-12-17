@@ -191,19 +191,23 @@ module fourier_processing_block (
     integer j;
 
     always @(*) begin
-        q = 5'd0;
-        if (max_val != 17'd0) begin
-            rem_v = {sum_energy, 1'b0};
-            for (j = 4; j >= 0; j = j - 1) begin
-                den = {4'b0000, max_val} << j;
-                if (rem_v >= den) begin
-                    rem_v = rem_v - den;
-                    q[j]  = 1'b1;
+            q            = 5'd0;
+            rem_v        = 21'd0;
+            den          = 21'd0;
+            flatness_q44 = 5'd0;
+    
+            if (max_val != 17'd0) begin
+                rem_v = {sum_energy, 1'b0};
+                for (j = 4; j >= 0; j = j - 1) begin
+                    den = {4'b0000, max_val} << j;
+                    if (rem_v >= den) begin
+                        rem_v = rem_v - den;
+                        q[j]  = 1'b1;
+                    end
                 end
             end
+            flatness_q44 = q;
         end
-        flatness_q44 = q;
-    end
 
     // 6. Výstupní multiplexor pro všechny režimy
     always @(*) begin
