@@ -48,21 +48,20 @@ module central_control_block (
     reg [2:0] next_state;
     reg       from_plus_minus;
 
-    // Sekvenční proces
-    always @(posedge clk or posedge reset or negedge ena) begin
-        if (reset) begin
-            state           <= EXEC_STANDART;
-            from_plus_minus <= 1'b0;
-        end else if (!ena) begin
-            state           <= EXEC_STANDART;
-            from_plus_minus <= 1'b0;
-        end else begin
-            state <= next_state;
-            if ((state == EXEC_STANDART) && (central_control_in[7:4] == 4'b0100)) begin
-                from_plus_minus <= central_control_in[0];
+    always @(posedge clk or posedge reset) begin
+            if (reset) begin
+                state           <= EXEC_STANDART;
+                from_plus_minus <= 1'b0;
+            end else if (!ena) begin
+                state           <= EXEC_STANDART;
+                from_plus_minus <= 1'b0;
+            end else begin
+                state <= next_state;
+                if ((state == EXEC_STANDART) && (central_control_in[7:4] == 4'b0100)) begin
+                    from_plus_minus <= central_control_in[0];
+                end
             end
         end
-    end
 
     // Kombinační proces
     always @(*) begin
