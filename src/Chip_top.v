@@ -162,8 +162,8 @@ module tt_um_chip_top (
             register_chance_mld_component_en_signal,
             change_block_reg_order_en_signal,
             change_block_reg_en_signal,
-            register_change_block_satur_plus_component_en_signal,
-            register_change_block_satur_mld_component_en_signal,
+            1'b0,
+            1'b0,
             register_chance_plus_component_en_signal
         }),
         .register_change_component_total_d_in ({
