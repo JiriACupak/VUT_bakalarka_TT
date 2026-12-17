@@ -291,10 +291,10 @@ module tt_um_chip_top (
     );
 
     fourier_processing_block fourier_processing_block_component (
-        .fourier_processing_block_in  (fourier_block_data_output_signal),
-        .fourier_processing_block_out (fourier_processing_block_data_output_signal),
-        .fourier_processing_block_clk (clk),
-        .fourier_processing_block_sel (fourier_processing_block_sel_signal)
+        .Fourier_processing_block_in  (fourier_block_data_output_signal),
+        .Fourier_processing_block_out (fourier_processing_block_data_output_signal),
+        .Fourier_processing_block_clk (clk),
+        .Fourier_processing_block_sel (fourier_processing_block_sel_signal)
     );
 
  //   fourier_processing_register_component_inst : begin end // nepoužito; správně viz níže:
