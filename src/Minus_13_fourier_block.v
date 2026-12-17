@@ -33,11 +33,11 @@ output wire [14:0] minus_13_fourier_output
 
 wire [14:0] input_1;
 wire [14:0] input_2;
-wire [14:0] output;
+  wire [14:0] output_1;
 
   assign input_1 = minus_13_fourier_input_1;
   assign input_2 = minus_13_fourier_input_2;
-  assign output = input_1 - input_2;
-  assign minus_13_fourier_output = output;
+  assign output_1 = input_1 - input_2;
+  assign minus_13_fourier_output = output_1;
 
 endmodule
