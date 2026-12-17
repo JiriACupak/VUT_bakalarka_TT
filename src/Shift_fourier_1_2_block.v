@@ -30,11 +30,11 @@ output wire [13:0] shift_fourier_1_2_block_output
 
 
 
-wire [21:0] input;
-wire [21:0] output;
+wire [21:0] input_1;
+wire [21:0] output_1;
 
-  assign input = shift_fourier_1_2_block_input;
-  assign output = input << 8 - input << 4 - input << 1 - input;
-  assign shift_fourier_1_2_block_output = (output + 128) >> 8;
+  assign input_1 = shift_fourier_1_2_block_input;
+  assign output_1 = input_1 << 8 - input_1 << 4 - input_1 << 1 - input_1;
+  assign shift_fourier_1_2_block_output = (output_1 + 128) >> 8;
 
 endmodule
