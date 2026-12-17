@@ -56,7 +56,7 @@ wire [15:0] input_10;
 wire [15:0] input_11;
 wire [15:0] input_12;
 wire [15:0] input_13;
-wire [15:0] output;
+  wire [15:0] output_1;
 parameter max_val = 2047;
 parameter min_val = -16'd2048;
 
@@ -73,21 +73,21 @@ parameter min_val = -16'd2048;
   assign input_11 = plus_13_input_11;
   assign input_12 = plus_13_input_12;
   assign input_13 = plus_13_input_13;
-  assign output = input_1 + input_2 + input_3 + input_4 + input_5 + input_6 + input_7 + input_8 + input_9 + input_10 + input_11 + input_12 + input_13;
-  always @(plus_13_satur, output) begin
+  assign output_1 = input_1 + input_2 + input_3 + input_4 + input_5 + input_6 + input_7 + input_8 + input_9 + input_10 + input_11 + input_12 + input_13;
+  always @(plus_13_satur, output_1) begin
     if(plus_13_satur == 1'b1) begin
-      if(output > max_val) begin
+      if(output_1 > max_val) begin
         plus_13_output <= 2047;
       end
-      else if(output < min_val) begin
+      else if(output_1 < min_val) begin
         plus_13_output <= -12'd2048;
       end
       else begin
-        plus_13_output <= output[11:0];
+        plus_13_output <= output_1[11:0];
       end
     end
     else begin
-      plus_13_output <= output[11:0];
+      plus_13_output <= output_1[11:0];
     end
   end
 
