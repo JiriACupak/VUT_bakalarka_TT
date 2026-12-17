@@ -297,7 +297,7 @@ module tt_um_chip_top (
         .fourier_processing_block_sel (fourier_processing_block_sel_signal)
     );
 
-    fourier_processing_register_component_inst : begin end // nepoužito; správně viz níže:
+ //   fourier_processing_register_component_inst : begin end // nepoužito; správně viz níže:
     register_4_block fourier_processing_register_component (
         .clk   (clk),
         .rst   (rst),
