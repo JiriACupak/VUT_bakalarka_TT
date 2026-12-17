@@ -36,7 +36,7 @@ wire [31:0] shift_amt;
 wire [19:0] s_left_base;
 wire [19:0] s_left_extended;
 reg [11:0] s_out_left;
-wire [11:0] s_out_right;
+(* keep *) wire [11:0] s_out_right;
 parameter max_val = 2047;
 parameter min_val = -12'd2048;
 
