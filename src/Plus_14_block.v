@@ -34,11 +34,11 @@ input wire plus_14_enable
 
 wire [14:0] input_1;
 wire [14:0] input_2;
-wire [14:0] output;
+wire [14:0] output_1;
 
   assign input_1 = plus_14_enable == 1'b1 ? plus_14_input_1 : {15{1'b0}};
   assign input_2 = plus_14_enable == 1'b1 ? plus_14_input_2 : {15{1'b0}};
-  assign output = input_1 + input_2;
-  assign plus_14_output = output;
+  assign output_1 = input_1 + input_2;
+  assign plus_14_output = output_1;
 
 endmodule
