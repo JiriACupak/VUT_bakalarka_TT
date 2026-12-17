@@ -22,13 +22,11 @@
 
 // no timescale needed
 
-module From_4_to_8_block(
+module from_4_to_8_block(
 input wire [7:0] from_4_to_8_block_in,
 output wire [7:0] from_4_to_8_block_out
 );
 
-// Vyhrazené vstupy
-// Vyhrazené výstupy
 
 
 

@@ -22,20 +22,20 @@
 
 // no timescale needed
 
-module Demultiplexor_12_3_block(
-input wire [11:0] Demultiplexor_12_3_block_in,
-output wire [11:0] Demultiplexor_12_3_block_out_2,
-output wire [11:0] Demultiplexor_12_3_block_out_1,
-output wire [11:0] Demultiplexor_12_3_block_out_3,
-input wire [1:0] Demultiplexor_12_3_block_sel
+module demultiplexor_12_3_block(
+input wire [11:0] demultiplexor_12_3_block_in,
+output wire [11:0] demultiplexor_12_3_block_out_2,
+output wire [11:0] demultiplexor_12_3_block_out_1,
+output wire [11:0] demultiplexor_12_3_block_out_3,
+input wire [1:0] demultiplexor_12_3_block_sel
 );
 
 
 
 
 
-  assign Demultiplexor_12_3_block_out_1 = Demultiplexor_12_3_block_sel == 2'b00 ? Demultiplexor_12_3_block_in : {12{1'b0}};
-  assign Demultiplexor_12_3_block_out_2 = Demultiplexor_12_3_block_sel == 2'b01 ? Demultiplexor_12_3_block_in : {12{1'b0}};
-  assign Demultiplexor_12_3_block_out_3 = Demultiplexor_12_3_block_sel == 2'b10 ? Demultiplexor_12_3_block_in : {12{1'b0}};
+  assign demultiplexor_12_3_block_out_1 = demultiplexor_12_3_block_sel == 2'b01 ? demultiplexor_12_3_block_in : {12{1'b0}};
+  assign demultiplexor_12_3_block_out_2 = demultiplexor_12_3_block_sel == 2'b10 ? demultiplexor_12_3_block_in : {12{1'b0}};
+  assign demultiplexor_12_3_block_out_3 = demultiplexor_12_3_block_sel == 2'b11 ? demultiplexor_12_3_block_in : {12{1'b0}};
 
 endmodule

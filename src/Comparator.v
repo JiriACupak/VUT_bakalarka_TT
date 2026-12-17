@@ -22,25 +22,25 @@
 
 // no timescale needed
 
-module Comparator_block(
-output reg Comparator_block_flop,
-output reg Comparator_block_reset,
-input wire [7:0] Comparator_block_reg_num,
-input wire [7:0] Comparator_block_reg_step
+module comparator_block(
+output reg comparator_block_flop,
+output reg comparator_block_reset,
+input wire [7:0] comparator_block_reg_num,
+input wire [7:0] comparator_block_reg_step
 );
 
 
 
 
 
-  always @(Comparator_block_reg_num, Comparator_block_reg_step) begin
-    if(Comparator_block_reg_num == Comparator_block_reg_step) begin
-      Comparator_block_reset <= 1'b1;
-      Comparator_block_flop <= 1'b1;
+  always @(comparator_block_reg_num, comparator_block_reg_step) begin
+    if((comparator_block_reg_num) <= (comparator_block_reg_step)) begin
+      comparator_block_reset <= 1'b1;
+      comparator_block_flop <= 1'b1;
     end
     else begin
-      Comparator_block_reset <= 1'b0;
-      Comparator_block_flop <= 1'b0;
+      comparator_block_reset <= 1'b0;
+      comparator_block_flop <= 1'b0;
     end
   end
 

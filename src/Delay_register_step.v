@@ -22,31 +22,31 @@
 
 // no timescale needed
 
-module Delay_register_step_block(
-input wire Delay_register_step_block_step,
-input wire Delay_register_step_block_reset,
-input wire Delay_register_step_block_reset_cmp,
-output wire [7:0] Delay_register_step_block_OUT
+module delay_register_step_block(
+input wire delay_register_step_block_step,
+input wire delay_register_step_block_reset,
+input wire delay_register_step_block_reset_cmp,
+output wire [7:0] delay_register_step_block_out
 );
 
 
 
 
-reg [7:0] Delay_register_step_block_reg;
+reg [7:0] delay_register_step_block_reg;
 
-  always @(posedge Delay_register_step_block_step, posedge Delay_register_step_block_reset) begin
-    if(Delay_register_step_block_reset == 1'b1) begin
-      Delay_register_step_block_reg <= {8{1'b0}};
+  always @(posedge delay_register_step_block_step, posedge delay_register_step_block_reset) begin
+    if(delay_register_step_block_reset == 1'b1) begin
+      delay_register_step_block_reg <= {8{1'b0}};
     end else begin
-      if(Delay_register_step_block_reset_cmp == 1'b1) begin
-        Delay_register_step_block_reg <= {8{1'b0}};
+      if(delay_register_step_block_reset_cmp == 1'b1) begin
+        delay_register_step_block_reg <= {8{1'b0}};
       end
       else begin
-        Delay_register_step_block_reg <= Delay_register_step_block_reg + 1;
+        delay_register_step_block_reg <= delay_register_step_block_reg + 1;
       end
     end
   end
 
-  assign Delay_register_step_block_OUT = Delay_register_step_block_reg;
+  assign delay_register_step_block_out = delay_register_step_block_reg;
 
 endmodule

@@ -22,7 +22,7 @@
 
 // no timescale needed
 
-module Register_3_block(
+module register_3_block(
 input wire clk,
 input wire rst,
 input wire en,

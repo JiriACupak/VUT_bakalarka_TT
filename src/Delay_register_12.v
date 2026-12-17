@@ -22,22 +22,25 @@
 
 // no timescale needed
 
-module Delay_register_12_block(
-input wire Delay_register_12_block_flop,
-input wire Delay_register_12_block_reset,
-input wire [11:0] Delay_register_12_block_IN,
-output reg [11:0] Delay_register_12_block_OUT
+module delay_register_12_block(
+input wire delay_register_12_block_step,
+input wire delay_register_12_block_en,
+input wire delay_register_12_block_reset,
+input wire [7:0] delay_register_12_block_in,
+output reg [7:0] delay_register_12_block_out
 );
 
 
 
 
 
-  always @(posedge Delay_register_12_block_flop, posedge Delay_register_12_block_reset) begin
-    if(Delay_register_12_block_reset == 1'b1) begin
-      Delay_register_12_block_OUT <= {12{1'b0}};
+  always @(posedge delay_register_12_block_step, posedge delay_register_12_block_reset) begin
+    if(delay_register_12_block_reset == 1'b1) begin
+      delay_register_12_block_out <= {8{1'b0}};
     end else begin
-      Delay_register_12_block_OUT <= Delay_register_12_block_IN;
+      if(delay_register_12_block_en == 1'b1) begin
+        delay_register_12_block_out <= delay_register_12_block_in;
+      end
     end
   end
 

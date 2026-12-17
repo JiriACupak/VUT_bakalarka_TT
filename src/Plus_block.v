@@ -22,23 +22,36 @@
 
 // no timescale needed
 
-module Plus_12_block(
+module plus_12_change_block(
 input wire [11:0] plus_12_block_in,
-output wire [11:0] plus_12_block_out,
+output reg [11:0] plus_12_block_out,
 input wire [7:0] plus_12_block_in_1
 );
 
 
 
 
-wire [12:0] s_in; wire [12:0] s_in_2;
-wire [12:0] s_sum;
-parameter MAX_VAL = 2047;
-parameter MIN_VAL = -13'd2048;
+parameter max_val = 2047;
+parameter min_val = -13'd2048;
 
-  assign s_in = plus_12_block_in;
-  assign s_in_2 = plus_12_block_in_1;
-  assign s_sum = s_in + s_in_2;
-  assign plus_12_block_out = s_sum > MAX_VAL ? 2047 : s_sum < MIN_VAL ? -12'd2048 : s_sum[11:0];
+  always @(plus_12_block_in, plus_12_block_in_1) begin : P1
+    reg [12:0] v_in_a;
+    reg [12:0] v_in_b;
+    reg [12:0] v_sum13;
+
+    v_in_a = plus_12_block_in;
+    v_in_b = {plus_12_block_in_1,4'b0000};
+    v_sum13 = v_in_a + v_in_b;
+    if(v_sum13 > max_val) begin
+      plus_12_block_out <= 12'b011111111111;
+    end
+    else if(v_sum13 < min_val) begin
+      plus_12_block_out <= 12'b100000000000;
+    end
+    else begin
+      plus_12_block_out <= v_sum13[11:0];
+    end
+  end
+
 
 endmodule

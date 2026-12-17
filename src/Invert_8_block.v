@@ -22,20 +22,20 @@
 
 // no timescale needed
 
-module Invert_8_block(
-input wire [7:0] invert_8_block_in,
-output wire [7:0] invert_8_block_out,
-input wire invert_8_block_en
+module invert_12_block(
+input wire [11:0] invert_12_block_in,
+output wire [11:0] invert_12_block_out,
+input wire invert_12_block_en
 );
 
 
 
 
-wire [7:0] s_in;
-wire [7:0] s_out;
+wire [11:0] s_in;
+wire [11:0] s_out;
 
-  assign s_in = invert_8_block_in;
-  assign s_out = invert_8_block_en == 1'b1 ?  -s_in : s_in;
-  assign invert_8_block_out = s_out;
+  assign s_in = invert_12_block_in;
+  assign s_out = invert_12_block_en == 1'b1 ?  -s_in : s_in;
+  assign invert_12_block_out = s_out;
 
 endmodule

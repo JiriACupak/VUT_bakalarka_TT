@@ -22,13 +22,13 @@
 
 // no timescale needed
 
-module Window_reg_3_block(
-input wire Window_reg_3_push,
-input wire Window_reg_3_plus,
-input wire Window_reg_3_reset,
-input wire [11:0] Window_reg_3_input,
-input wire [11:0] Window_reg_3_input_plus,
-output wire [11:0] Window_reg_3_output
+module window_reg_3_block(
+input wire window_reg_3_push,
+input wire window_reg_3_plus,
+input wire window_reg_3_reset,
+input wire [11:0] window_reg_3_input,
+input wire [11:0] window_reg_3_input_plus,
+output wire [11:0] window_reg_3_output
 );
 
 
@@ -38,16 +38,16 @@ reg [11:0] reg_data;
 wire [11:0] next_data;
 wire combined_clk;
 
-  assign combined_clk = Window_reg_3_push | Window_reg_3_plus;
-  assign next_data = (Window_reg_3_push == 1'b1) ? Window_reg_3_input : reg_data + (Window_reg_3_input_plus);
-  always @(posedge combined_clk, posedge Window_reg_3_reset) begin
-    if(Window_reg_3_reset == 1'b1) begin
+  assign combined_clk = window_reg_3_push | window_reg_3_plus;
+  assign next_data = (window_reg_3_plus == 1'b1) ? (window_reg_3_input) + (window_reg_3_input_plus) : window_reg_3_input;
+  always @(negedge window_reg_3_push, negedge window_reg_3_reset) begin
+    if(window_reg_3_reset == 1'b1) begin
       reg_data <= {12{1'b0}};
     end else begin
       reg_data <= next_data;
     end
   end
 
-  assign Window_reg_3_output = reg_data;
+  assign window_reg_3_output = reg_data;
 
 endmodule

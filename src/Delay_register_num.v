@@ -22,22 +22,25 @@
 
 // no timescale needed
 
-module Delay_register_num(
-input wire Delay_register_num_en,
-input wire Delay_register_num_reset,
-input wire [7:0] Delay_register_num_NUM,
-output reg [7:0] Delay_register_num_OUT
+module delay_register_num(
+input wire delay_register_num_en,
+input wire delay_register_num_reset,
+input wire [7:0] delay_register_num_num,
+input wire clk,
+output reg [7:0] delay_register_num_out
 );
 
 
 
 
 
-  always @(posedge Delay_register_num_en, posedge Delay_register_num_reset) begin
-    if(Delay_register_num_reset == 1'b1) begin
-      Delay_register_num_OUT <= {8{1'b0}};
+  always @(posedge clk, posedge delay_register_num_reset) begin
+    if(delay_register_num_reset == 1'b1) begin
+      delay_register_num_out <= {8{1'b0}};
     end else begin
-      Delay_register_num_OUT <= Delay_register_num_NUM;
+      if(delay_register_num_en == 1'b1) begin
+        delay_register_num_out <= delay_register_num_num;
+      end
     end
   end
 

@@ -22,22 +22,22 @@
 
 // no timescale needed
 
-module Window_reg_13_block(
-input wire Window_reg_13_push,
-input wire Window_reg_13_reset,
-input wire [11:0] Window_reg_13_input,
-output reg [11:0] Window_reg_13_output
+module window_reg_13_block(
+input wire window_reg_13_push,
+input wire window_reg_13_reset,
+input wire [11:0] window_reg_13_input,
+output reg [11:0] window_reg_13_output
 );
 
 
 
 
 
-  always @(posedge Window_reg_13_push, posedge Window_reg_13_reset) begin
-    if(Window_reg_13_reset == 1'b1) begin
-      Window_reg_13_output <= {12{1'b0}};
+  always @(posedge window_reg_13_push, posedge window_reg_13_reset) begin
+    if(window_reg_13_reset == 1'b1) begin
+      window_reg_13_output <= {12{1'b0}};
     end else begin
-      Window_reg_13_output <= Window_reg_13_input;
+      window_reg_13_output <= window_reg_13_input;
     end
   end
 

@@ -22,18 +22,39 @@
 
 // no timescale needed
 
-module Demultiplexor_8_block(
-input wire [7:0] Demultiplexor_8_block_in,
-output wire [7:0] Demultiplexor_8_block_out_2,
-output wire [7:0] Demultiplexor_8_block_out_1,
-input wire Demultiplexor_8_block_sel
+module demultiplexor_from_register_block(
+output wire demultiplexor_from_register_block_out_2,
+output wire demultiplexor_from_register_block_out_1,
+output wire demultiplexor_from_register_block_out_3,
+output wire demultiplexor_from_register_block_out_4,
+output wire demultiplexor_from_register_block_out_5,
+output wire demultiplexor_from_register_block_out_6,
+output wire demultiplexor_from_register_block_out_7,
+output wire demultiplexor_from_register_block_out_8,
+output wire demultiplexor_from_register_block_out_9,
+output wire demultiplexor_from_register_block_out_10,
+output wire demultiplexor_from_register_block_out_11,
+output wire demultiplexor_from_register_block_out_12,
+output wire demultiplexor_from_register_block_out_13,
+input wire [3:0] demultiplexor_from_register_block_sel
 );
 
 
 
 
 
-  assign Demultiplexor_8_block_out_1 = Demultiplexor_8_block_sel == 1'b0 ? Demultiplexor_8_block_in : {8{1'b0}};
-  assign Demultiplexor_8_block_out_2 = Demultiplexor_8_block_sel == 1'b1 ? Demultiplexor_8_block_in : {8{1'b0}};
+  assign demultiplexor_from_register_block_out_1 = demultiplexor_from_register_block_sel == 4'b0000 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_2 = demultiplexor_from_register_block_sel == 4'b0001 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_3 = demultiplexor_from_register_block_sel == 4'b0010 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_4 = demultiplexor_from_register_block_sel == 4'b0011 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_5 = demultiplexor_from_register_block_sel == 4'b0100 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_6 = demultiplexor_from_register_block_sel == 4'b0101 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_7 = demultiplexor_from_register_block_sel == 4'b0110 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_8 = demultiplexor_from_register_block_sel == 4'b0111 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_9 = demultiplexor_from_register_block_sel == 4'b1000 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_10 = demultiplexor_from_register_block_sel == 4'b1001 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_11 = demultiplexor_from_register_block_sel == 4'b1010 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_12 = demultiplexor_from_register_block_sel == 4'b1011 ? 1'b1 : 1'b0;
+  assign demultiplexor_from_register_block_out_13 = demultiplexor_from_register_block_sel == 4'b1100 ? 1'b1 : 1'b0;
 
 endmodule

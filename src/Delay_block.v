@@ -22,13 +22,15 @@
 
 // no timescale needed
 
-module Delay_block(
-input wire Delay_block_step,
-input wire Delay_block_reset,
-input wire [11:0] Delay_block_IN,
-input wire [7:0] Delay_block_num,
-input wire Delay_block_num_en,
-output wire [11:0] Delay_block_OUT
+module delay_block(
+input wire delay_block_step,
+input wire delay_block_reset,
+input wire [7:0] delay_block_in,
+input wire [7:0] delay_block_num,
+input wire delay_block_num_en,
+input wire clk,
+output wire delay_block_flop,
+output wire [7:0] delay_block_out
 );
 
 
@@ -39,29 +41,32 @@ wire [7:0] reg_step_signal;
 wire reset_cmp_signal;
 wire reset_flop_signal;
 
-  Delay_register_12_block Delay_register_12_component(
-    .Delay_register_12_block_flop(reset_flop_signal),
-    .Delay_register_12_block_reset(Delay_block_reset),
-    .Delay_register_12_block_IN(Delay_block_IN),
-    .Delay_register_12_block_OUT(Delay_block_OUT));
+  delay_register_12_block delay_register_12_component(
+    .delay_register_12_block_step(delay_block_step),
+    .delay_register_12_block_en(reset_flop_signal),
+    .delay_register_12_block_reset(delay_block_reset),
+    .delay_register_12_block_in(delay_block_in),
+    .delay_register_12_block_out(delay_block_out));
 
-  Delay_register_num Delay_register_num_component(
-    .Delay_register_num_en(Delay_block_num_en),
-    .Delay_register_num_reset(Delay_block_reset),
-    .Delay_register_num_NUM(Delay_block_num),
-    .Delay_register_num_OUT(reg_num_signal));
+  delay_register_num delay_register_num_component(
+    .delay_register_num_en(delay_block_num_en),
+    .delay_register_num_reset(delay_block_reset),
+    .delay_register_num_num(delay_block_num),
+    .clk(clk),
+    .delay_register_num_out(reg_num_signal));
 
-  Delay_register_step_block Delay_register_step_component(
-    .Delay_register_step_block_step(Delay_block_step),
-    .Delay_register_step_block_reset(Delay_block_reset),
-    .Delay_register_step_block_reset_cmp(reset_cmp_signal),
-    .Delay_register_step_block_OUT(reg_step_signal));
+  delay_register_step_block delay_register_step_component(
+    .delay_register_step_block_step(delay_block_step),
+    .delay_register_step_block_reset(delay_block_reset),
+    .delay_register_step_block_reset_cmp(reset_cmp_signal),
+    .delay_register_step_block_out(reg_step_signal));
 
-  Comparator_block Comparator_component(
-    .Comparator_block_flop(reset_flop_signal),
-    .Comparator_block_reset(reset_cmp_signal),
-    .Comparator_block_reg_num(reg_num_signal),
-    .Comparator_block_reg_step(reg_step_signal));
+  comparator_block comparator_component(
+    .comparator_block_flop(reset_flop_signal),
+    .comparator_block_reset(reset_cmp_signal),
+    .comparator_block_reg_num(reg_num_signal),
+    .comparator_block_reg_step(reg_step_signal));
 
+  assign delay_block_flop = reset_flop_signal & delay_block_step;
 
 endmodule

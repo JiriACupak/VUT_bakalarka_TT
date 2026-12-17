@@ -22,26 +22,22 @@
 
 // no timescale needed
 
-module Multiplexor_8_block(
-input wire [7:0] Multiplexor_8_block_in_1,
-input wire [7:0] Multiplexor_8_block_in_2,
-output reg [7:0] Multiplexor_8_block_out,
-input wire Multiplexor_8_block_sel
+module multiplexor_8_block(
+input wire [7:0] multiplexor_8_block_in_1,
+input wire [7:0] multiplexor_8_block_in_2,
+output reg [7:0] multiplexor_8_block_out,
+input wire multiplexor_8_block_sel
 );
 
-// Vyhrazené vstupy
-// Vyhrazené vstupy
-// Vyhrazené výstupy
-// Vyhrazené vstupy
 
 
 
 
   always @(*) begin
-    case(Multiplexor_8_block_sel)
-      1'b0 : Multiplexor_8_block_out = Multiplexor_8_block_in_1;
-      1'b1 : Multiplexor_8_block_out = Multiplexor_8_block_in_2;
-      default : Multiplexor_8_block_out = {8{1'bx}};
+    case(multiplexor_8_block_sel)
+      1'b0 : multiplexor_8_block_out <= multiplexor_8_block_in_1;
+      1'b1 : multiplexor_8_block_out <= multiplexor_8_block_in_2;
+      default : multiplexor_8_block_out <= {8{1'bx}};
     endcase
   end
 

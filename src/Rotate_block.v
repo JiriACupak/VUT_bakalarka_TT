@@ -22,13 +22,11 @@
 
 // no timescale needed
 
-module Rotate_block(
+module rotate_block(
 input wire [7:0] rotate_block_in,
 output wire [7:0] rotate_block_out
 );
 
-// Vyhrazené vstupy
-// Vyhrazené výstupy
 
 
 

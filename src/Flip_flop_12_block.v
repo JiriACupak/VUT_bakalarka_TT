@@ -22,18 +22,18 @@
 
 // no timescale needed
 
-module Flip_flop_12_block(
-input wire Flip_flop_12_clk,
-input wire [11:0] Flip_flop_12_input,
-output reg [11:0] Flip_flop_12_output
+module flip_flop_12_block(
+input wire flip_flop_12_clk,
+input wire [11:0] flip_flop_12_input,
+output reg [11:0] flip_flop_12_output
 );
 
 
 
 
 
-  always @(posedge Flip_flop_12_clk) begin
-    Flip_flop_12_output <= Flip_flop_12_input;
+  always @(posedge flip_flop_12_clk) begin
+    flip_flop_12_output <= flip_flop_12_input;
   end
 
 

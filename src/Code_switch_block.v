@@ -22,13 +22,11 @@
 
 // no timescale needed
 
-module Code_switch_block(
+module code_switch_block(
 input wire [7:0] code_switch_block_in,
 output wire [7:0] code_switch_block_out
 );
 
-// Vyhrazené vstupy
-// Vyhrazené výstupy
 
 
 

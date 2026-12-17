@@ -22,23 +22,43 @@
 
 // no timescale needed
 
-module Shift_block(
-input wire [11:0] Shift_12_block_in,
-output wire [11:0] Shift_12_block_out,
-input wire [3:0] Shift_3_block_sel
+module shift_block(
+input wire [11:0] shift_12_block_in,
+output wire [11:0] shift_12_block_out,
+input wire [3:0] shift_3_block_sel
 );
 
 
 
 
-wire [11:0] u_data_in;
-wire [31:0] val_int;
-wire [11:0] u_out_left; wire [11:0] u_out_right;
+wire [11:0] s_data_in;
+wire [31:0] shift_amt;
+wire [19:0] s_left_base;
+wire [19:0] s_left_extended;
+reg [11:0] s_out_left;
+wire [11:0] s_out_right;
+parameter max_val = 2047;
+parameter min_val = -12'd2048;
 
-  assign u_data_in = Shift_12_block_in;
-  assign val_int = $unsigned(Shift_3_block_sel);
-  assign u_out_left = val_int >= 6 ? u_data_in << (val_int - 6) : u_data_in;
-  assign u_out_right = u_data_in >> val_int;
-  assign Shift_12_block_out = Shift_3_block_sel[3] == 1'b1 ? u_out_left : u_out_right;
+  assign s_data_in = shift_12_block_in;
+  assign shift_amt = $unsigned(shift_3_block_sel[2:0]);
+  assign s_left_base = {s_data_in,1'b0};
+  assign s_left_extended = s_left_base << shift_amt;
+  always @(s_left_extended) begin
+    if((s_left_extended[19:11] != 9'b000000000) && (s_left_extended[19:11] != 9'b111111111)) begin
+      if(s_left_extended[19] == 1'b0) begin
+        s_out_left <= max_val;
+      end
+      else begin
+        s_out_left <= min_val;
+      end
+    end
+    else begin
+      s_out_left <= s_left_extended[11:0];
+    end
+  end
+
+  assign s_out_right = s_data_in >> shift_amt;
+  assign shift_12_block_out = shift_3_block_sel[3] == 1'b1 ? s_out_left : s_out_right;
 
 endmodule

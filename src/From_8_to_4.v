@@ -22,22 +22,16 @@
 
 // no timescale needed
 
-module From_8_to_4_block(
+module from_8_to_4_block(
 input wire [7:0] from_8_to_4_block_in,
 output wire [7:0] from_8_to_4_block_out
 );
 
-// Vyhrazené vstupy
-// Vyhrazené výstupy
 
 
 
 
-  assign from_8_to_4_block_out[3:1] = from_8_to_4_block_in[7:5];
-  assign from_8_to_4_block_out[0] = from_8_to_4_block_in[3] | from_8_to_4_block_in[4];
-  assign from_8_to_4_block_out[5] = 1'b0;
-  assign from_8_to_4_block_out[6] = 1'b0;
-  assign from_8_to_4_block_out[7] = 1'b0;
-  assign from_8_to_4_block_out[4] = 1'b0;
+  assign from_8_to_4_block_out[7:4] = {4{1'b0}};
+  assign from_8_to_4_block_out[3:0] = from_8_to_4_block_in[7:4];
 
 endmodule
